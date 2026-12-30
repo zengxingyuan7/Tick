@@ -21,7 +21,7 @@ Tick 是一个**独立于 HiSchedule** 的全新 Android 课表应用，用 Flut
 | 签名 | 独立 keystore `tick.jks`，`keyAlias = tick`，与 HiSchedule 互不覆盖 |
 | 版本起点 | `1.0.0+1`（versionCode 1，与 HiSchedule 的 47 无关） |
 
-**与 HiSchedule 的关系**：完全独立的新仓库、新包名、新数据空间；HiSchedule 的 Kotlin/JVM 代码（Jsoup 教务抓取、Room、DataStore、Glance 小组件）不复用。教务功能以旧项目的 `GDJWC_API_MAP.md` 为接口依据，在 Dart 侧从零重新实现（详见 §6.2、§6.3）。
+**与 HiSchedule 的关系**：完全独立的新仓库、新包名、新数据空间；HiSchedule 的 Kotlin/JVM 代码（Jsoup 教务抓取、Room、DataStore、Glance 小组件）不复用。教务功能以随项目存放的 [docs/GDJWC_API_MAP.md](docs/GDJWC_API_MAP.md) 为接口依据，在 Dart 侧从零重新实现（详见 §6.2、§6.3）。
 
 ---
 
@@ -100,6 +100,7 @@ Cue 用戴皇冠的棕色小吉祥物 + 10 种表情 SVG 承担品牌识别与�
 Tick/
 ├── PLAN.md                       # 本文件，初始预期计划
 ├── docs/
+│   ├── GDJWC_API_MAP.md          # 教务接口地图（脱敏版，功能实现依据）
 │   └── design/                   # Cue 风格参考报告、真机截图与取色脚本
 ├── android/                      # 仅 Android 平台
 ├── lib/
@@ -155,7 +156,7 @@ Tick/
 
 ### 6.2 功能项目清单 · 来源已定，条目待确认
 
-**原则（已定）**：第二页「功能」里的每一项，都**以 HiSchedule 根目录的 `GDJWC_API_MAP.md`（广东海洋大学正方教务系统 WebVPN 接口地图）为唯一能力来源，在 Dart 侧自己重新实现**——不复用旧项目的 Kotlin/JVM 代码，也不直接搬运旧 App 的界面。接口地图是语言无关的说明文档，可完整继承。
+**原则（已定）**：第二页「功能」里的每一项，都**以项目内的 [docs/GDJWC_API_MAP.md](docs/GDJWC_API_MAP.md)（广东海洋大学正方教务系统 WebVPN 接口地图，脱敏版）为唯一能力来源，在 Dart 侧自己重新实现**——不复用旧项目的 Kotlin/JVM 代码，也不直接搬运旧 App 的界面。接口地图是语言无关的说明文档，可完整继承。
 
 接口地图提供的候选能力池（按菜单总表与已实测查询 XHR 归纳，供后续勾选）：
 
@@ -173,8 +174,8 @@ Tick/
 
 ### 6.3 教务接入与数据层 · 原则已定，选型待定
 
-- **从零实现**：按 `GDJWC_API_MAP.md` §1 的 WebVPN 地址、登录与会话约定、页面打开约定、请求/响应格式，以及 §3 的通用查询骨架（`gnmkdm` 菜单码、页面外壳、页面脚本、POST 查询、`Referer` 头），在 Flutter 侧用 Dart 的 HTTP + HTML 解析库自行实现抓取与解析，并为解析逻辑写纯 Dart 单测。
-- **与旧项目的关系**：旧项目 `GDJWC_API_MAP.md` 只作接口参考；旧项目的 Jsoup / Room / DataStore / Glance 实现不迁移。
+- **从零实现**：按 `docs/GDJWC_API_MAP.md` §1 的 WebVPN 地址、登录与会话约定、页面打开约定、请求/响应格式，以及 §3 的通用查询骨架（`gnmkdm` 菜单码、页面外壳、页面脚本、POST 查询、`Referer` 头），在 Flutter 侧用 Dart 的 HTTP + HTML 解析库自行实现抓取与解析，并为解析逻辑写纯 Dart 单测。
+- **与旧项目的关系**：`docs/GDJWC_API_MAP.md` 只作接口参考；旧项目的 Jsoup / Room / DataStore / Glance 实现不迁移。
 - **待定**：本地存储方案（Drift / Isar / shared_preferences 等）、凭证与会话持久化方式、缓存与离线策略。
 
 ---
@@ -212,10 +213,10 @@ Tick/
 随本项目存放（转文件夹即可直接查看）：
 
 - 本计划：[PLAN.md](PLAN.md)
+- 教务接口地图：[docs/GDJWC_API_MAP.md](docs/GDJWC_API_MAP.md)（脱敏版，功能实现依据，见 §6.2）
 - Cue 风格逆向报告：[docs/design/CUE_UI_STYLE_ANALYSIS.md](docs/design/CUE_UI_STYLE_ANALYSIS.md)，配套真机截图 `docs/design/screenshots/` 与取色脚本 `docs/design/sample_colors.py`
 
-项目外参考（需另行获取）：
+外部参考：
 
-- 教务接口文档：`HiSchedule/GDJWC_API_MAP.md`（功能实现依据，见 §6.2）
 - ForUI 仓库：https://github.com/duobaseio/forui ，文档：https://forui.dev/
 - ForUI 主题生成器：https://create.forui.dev
