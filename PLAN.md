@@ -99,6 +99,8 @@ Cue 用戴皇冠的棕色小吉祥物 + 10 种表情 SVG 承担品牌识别与�
 ```text
 Tick/
 ├── PLAN.md                       # 本文件，初始预期计划
+├── docs/
+│   └── design/                   # Cue 风格参考报告、真机截图与取色脚本
 ├── android/                      # 仅 Android 平台
 ├── lib/
 │   ├── main.dart
@@ -207,7 +209,13 @@ Tick/
 
 ## 8. 参考材料
 
-- Cue 风格逆向报告：`C:\Users\user\StudioProjects\HiSchedule\.workbuddy\rea\cue\UI_STYLE_ANALYSIS.md`（含真机截图与取色证据）
+随本项目存放（转文件夹即可直接查看）：
+
+- 本计划：[PLAN.md](PLAN.md)
+- Cue 风格逆向报告：[docs/design/CUE_UI_STYLE_ANALYSIS.md](docs/design/CUE_UI_STYLE_ANALYSIS.md)，配套真机截图 `docs/design/screenshots/` 与取色脚本 `docs/design/sample_colors.py`
+
+项目外参考（需另行获取）：
+
+- 教务接口文档：`HiSchedule/GDJWC_API_MAP.md`（功能实现依据，见 §6.2）
 - ForUI 仓库：https://github.com/duobaseio/forui ，文档：https://forui.dev/
 - ForUI 主题生成器：https://create.forui.dev
-- 教务接口文档：`C:\Users\user\StudioProjects\HiSchedule\GDJWC_API_MAP.md`
